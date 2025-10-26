@@ -1,0 +1,300 @@
+:root {
+    --pink: #ffc0cb;
+    --purple: #d8b4fe;
+    --yellow: #fef08a;
+    --white: #ffffff;
+    --light-pink: #fbcfe8;
+    --green: #4ade80;
+    --red: #f87171;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.bouquet-container {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4)) drop-shadow(0 0 35px rgba(255, 192, 203, 0.3));
+}
+
+.flower {
+    position: absolute;
+    bottom: 0;
+}
+
+/* Stem */
+.stem {
+    width: 5px;
+    height: 250px;
+    background: var(--green);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: bottom;
+    scale: 1 0;
+    transition: scale 1s ease-out;
+}
+
+.flower.grow .stem {
+    scale: 1 1;
+}
+
+/* Leaves */
+.leaf {
+    width: 20px;
+    height: 40px;
+    background-color: var(--green);
+    border-radius: 50% 0;
+    position: absolute;
+    left: 50%;
+    transform-origin: bottom left;
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+    transition: all 0.5s ease-out;
+}
+
+.flower.grow .leaf {
+    opacity: 1;
+}
+
+.flower.grow .leaf:nth-child(1) {
+    bottom: 80px;
+    transform: scale(1) rotate(-45deg);
+    transition-delay: 0.5s;
+}
+.flower.grow .leaf:nth-child(2) {
+    bottom: 120px;
+    transform: scale(1) rotate(45deg);
+    transform-origin: bottom right;
+    transition-delay: 0.7s;
+}
+
+/* Petals container */
+.petals {
+    position: absolute;
+    bottom: 250px; /* height of stem */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+}
+
+.petal {
+    position: absolute;
+    background-color: var(--color);
+    opacity: 0;
+    transform-origin: bottom center;
+    transform: rotate(var(--r, 0deg)) translateX(var(--tx, 0)) scale(var(--s, 0));
+    transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+.flower.bloom .petal {
+    opacity: 1;
+    --s: 1;
+}
+
+/* Stagger petal animation */
+.flower.bloom .petal:nth-child(1) { transition-delay: 0.1s; }
+.flower.bloom .petal:nth-child(2) { transition-delay: 0.2s; }
+.flower.bloom .petal:nth-child(3) { transition-delay: 0.3s; }
+.flower.bloom .petal:nth-child(4) { transition-delay: 0.4s; }
+.flower.bloom .petal:nth-child(5) { transition-delay: 0.5s; }
+.flower.bloom .petal:nth-child(6) { transition-delay: 0.6s; }
+.flower.bloom .petal:nth-child(7) { transition-delay: 0.7s; }
+.flower.bloom .petal:nth-child(8) { transition-delay: 0.8s; }
+
+
+/* Flower Colors */
+.red { --color: var(--red); }
+.pink { --color: var(--pink); }
+.purple { --color: var(--purple); }
+.yellow { --color: var(--yellow); }
+.white { --color: var(--white); }
+.light-pink { --color: var(--light-pink); }
+
+/* Flower Positions - Arranged to form a single bunch */
+.flower:nth-child(1) { transform: translateX(-60px) rotate(-15deg) translateY(20px); } /* Red Rose */
+.flower:nth-child(2) { transform: translateX(40px) rotate(10deg) translateY(40px); }  /* Purple Tulip */
+.flower:nth-child(3) { transform: translateX(0px) rotate(0deg) scale(1.1); }          /* Center Daisy */
+.flower:nth-child(4) { transform: translateX(-30px) rotate(-5deg) translateY(-20px); } /* Pink Lily */
+.flower:nth-child(5) { transform: translateX(70px) rotate(20deg) translateY(10px); }  /* Yellow Rose */
+.flower:nth-child(6) { transform: translateX(-90px) rotate(-25deg) translateY(50px); } /* Light Pink Tulip */
+
+/* Rose styles */
+.rose .petals { width: 60px; height: 60px; }
+.rose .petal {
+    width: 40px;
+    height: 50px;
+    border-radius: 50% 50% 0 0;
+    top: 0;
+    left: 10px;
+}
+.rose .petal:nth-child(1) { --r: 0deg; }
+.rose .petal:nth-child(2) { --r: 60deg; }
+.rose .petal:nth-child(3) { --r: 120deg; }
+.rose .petal:nth-child(4) { --r: 180deg; }
+.rose .petal:nth-child(5) { --r: 240deg; }
+.rose .petal:nth-child(6) { --r: 300deg; }
+
+/* Tulip styles */
+.tulip .petals { width: 50px; height: 70px; }
+.tulip .petal {
+    width: 30px;
+    height: 60px;
+    border-radius: 50% 50% 20px 20px / 60% 60% 40% 40%;
+    top: 0;
+    left: 10px;
+}
+.tulip .petal:nth-child(1) { --r: -20deg; --tx: -5px; }
+.tulip .petal:nth-child(2) { --r: 20deg; --tx: 5px; }
+.tulip .petal:nth-child(3) { z-index: -1; }
+.flower.bloom .tulip .petal:nth-child(3) { --s: 0.9; }
+.flower.bloom .tulip .petal:nth-child(4) { z-index: -1; --r: 10deg; }
+.flower.bloom .tulip .petal:nth-child(4) { --s: 0.9; }
+
+/* Daisy styles */
+.daisy .petals { width: 100px; height: 100px; }
+.daisy .petal {
+    width: 10px;
+    height: 40px;
+    background-color: var(--white);
+    border-radius: 5px;
+    top: 10px;
+    left: 45px;
+    transform-origin: 50% 40px;
+}
+.daisy .petal:nth-child(1) { --r: 0deg; }
+.daisy .petal:nth-child(2) { --r: 45deg; }
+.daisy .petal:nth-child(3) { --r: 90deg; }
+.daisy .petal:nth-child(4) { --r: 135deg; }
+.daisy .petal:nth-child(5) { --r: 180deg; }
+.daisy .petal:nth-child(6) { --r: 225deg; }
+.daisy .petal:nth-child(7) { --r: 270deg; }
+.daisy .petal:nth-child(8) { --r: 315deg; }
+
+.daisy .center {
+    width: 25px;
+    height: 25px;
+    background-color: var(--yellow);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 287.5px; /* stem height + petals height/2 - center height/2 */
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    z-index: 2;
+    transition: transform 0.5s ease-out;
+    transition-delay: 0.9s; /* after petals */
+}
+
+.daisy.bloom .center {
+    transform: translateX(-50%) scale(1);
+}
+
+/* Lily styles */
+.lily .petals { width: 120px; height: 120px; }
+.lily .petal {
+    width: 25px;
+    height: 80px;
+    border-radius: 50% 50% 10px 10px / 80% 80% 20% 20%;
+    top: 0;
+    left: calc(50% - 12.5px);
+    transform-origin: bottom center;
+}
+.lily .petal:nth-child(1) { --r: 0deg; }
+.lily .petal:nth-child(2) { --r: 60deg; }
+.lily .petal:nth-child(3) { --r: -60deg; }
+.flower.bloom .lily .petal:nth-child(4) { --r: 180deg; --s: 0.8; z-index: -1; } /* Back petal */
+
+/* Ribbon */
+.ribbon {
+    width: 30px;
+    height: 20px;
+    background: var(--red);
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    border-radius: 2px;
+    transition: transform 0.5s ease-out;
+    transition-delay: 1s; /* After most stems are up */
+    z-index: 10;
+}
+.bouquet-container.animate .ribbon {
+    transform: translateX(-50%) scale(1);
+}
+.ribbon::before, .ribbon::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 50px;
+    background: var(--red);
+    bottom: 0;
+    border-radius: 20px 20px 0 0;
+}
+.ribbon::before {
+    left: -30px;
+    transform: rotate(-30deg);
+}
+.ribbon::after {
+    right: -30px;
+    transform: rotate(30deg);
+}
+
+/* Falling Petals */
+.falling-petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 99;
+}
+
+.falling-petal {
+    position: absolute;
+    top: -5vh;
+    width: 15px;
+    height: 20px;
+    background-color: var(--c);
+    border-radius: 10% 80% 10% 80%;
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh) translateX(var(--drift)) rotate(720deg);
+    }
+}
+
+/* Message Style */
+.message {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-family: 'Brush Script MT', 'Brush Script Std', cursive;
+    font-size: 3rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px var(--pink);
+    opacity: 0;
+    transition: opacity 1.5s ease-in;
+    z-index: 100;
+}
+
+.message.show {
+    opacity: 1;
+}
